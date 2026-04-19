@@ -1,0 +1,670 @@
+Last login: Sat Apr 18 16:20:40 on ttys000
+franciscojavier@MacBook-Air-de-Francisco ~ % mongosh
+Current Mongosh Log ID:	69e4117acb01b3348d708237
+Connecting to:		mongodb://127.0.0.1:27017/?directConnection=true&serverSelectionTimeoutMS=2000&appName=mongosh+2.8.2
+Using MongoDB:		7.0.31
+Using Mongosh:		2.8.2
+
+For mongosh info see: https://www.mongodb.com/docs/mongodb-shell/
+
+------
+   The server generated these startup warnings when booting
+   2026-04-18T16:48:34.769-06:00: Access control is not enabled for the database. Read and write access to data and configuration is unrestricted
+------
+
+test> use colegioDB
+switched to db colegioDB
+colegioDB> db.estudiantes.insertMany([
+| { nombre: "Juan Pérez", edad: 15, grado: "10", direccion: "Guatemala", telefono: "45321431" },
+| { nombre: "Ana López", edad: 16, grado: "10", direccion: "Guatemala", telefono: "56210435" },
+| { nombre: "Carlos Ruiz", edad: 14, grado: "9", direccion: "Mixco", telefono: "45342543" },
+| { nombre: "Luis Gómez", edad: 15, grado: "10", direccion: "Villa Nueva", telefono: "23125644" },
+| { nombre: "María Díaz", edad: 13, grado: "8", direccion: "Amatitlán", telefono: "23533225" }
+| ]db.estudiantes.find()
+Uncaught:
+SyntaxError: Unexpected token, expected "," (7:1)
+
+  5 | { nombre: "Luis Gómez", edad: 15, grado: "10", direccion: "Villa Nueva", telefono: "23125644" },
+  6 | { nombre: "María Díaz", edad: 13, grado: "8", direccion: "Amatitlán", telefono: "23533225" }
+> 7 | ]db.estudiantes.find()
+    |  ^
+  8 |
+
+colegioDB> db.estudiantes.insertMany([
+| { nombre: "Juan Pérez", edad: 15, grado: "10mo", direccion: "Guatemala", telefono: "1111" },
+| { nombre: "Ana López", edad: 16, grado: "10mo", direccion: "Guatemala", telefono: "2222" },
+| { nombre: "Carlos Ruiz", edad: 14, grado: "9no", direccion: "Mixco", telefono: "3333" },
+| { nombre: "Luis Gómez", edad: 15, grado: "10mo", direccion: "Villa Nueva", telefono: "4444" },
+| { nombre: "María Díaz", edad: 13, grado: "8vo", direccion: "Amatitlán", telefono: "5555" }
+| ])
+{
+  acknowledged: true,
+  insertedIds: {
+    '0': ObjectId('69e4283bcb01b3348d708238'),
+    '1': ObjectId('69e4283bcb01b3348d708239'),
+    '2': ObjectId('69e4283bcb01b3348d70823a'),
+    '3': ObjectId('69e4283bcb01b3348d70823b'),
+    '4': ObjectId('69e4283bcb01b3348d70823c')
+  }
+}
+colegioDB> db.estudiantes.find()
+[
+  {
+    _id: ObjectId('69e4283bcb01b3348d708238'),
+    nombre: 'Juan Pérez',
+    edad: 15,
+    grado: '10mo',
+    direccion: 'Guatemala',
+    telefono: '1111'
+  },
+  {
+    _id: ObjectId('69e4283bcb01b3348d708239'),
+    nombre: 'Ana López',
+    edad: 16,
+    grado: '10mo',
+    direccion: 'Guatemala',
+    telefono: '2222'
+  },
+  {
+    _id: ObjectId('69e4283bcb01b3348d70823a'),
+    nombre: 'Carlos Ruiz',
+    edad: 14,
+    grado: '9no',
+    direccion: 'Mixco',
+    telefono: '3333'
+  },
+  {
+    _id: ObjectId('69e4283bcb01b3348d70823b'),
+    nombre: 'Luis Gómez',
+    edad: 15,
+    grado: '10mo',
+    direccion: 'Villa Nueva',
+    telefono: '4444'
+  },
+  {
+    _id: ObjectId('69e4283bcb01b3348d70823c'),
+    nombre: 'María Díaz',
+    edad: 13,
+    grado: '8vo',
+    direccion: 'Amatitlán',
+    telefono: '5555'
+  }
+]
+colegioDB> db.docentes.insertMany([
+| { nombre: "María López", especialidad: "Compiladores", telefono: "87232465" },
+| { nombre: "Pedro Sánchez", especialidad: "Base de datos", telefono: "56723218" },
+| { nombre: "Laura Méndez", especialidad: "Analisis", telefono: "43456321" }
+| ])
+{
+  acknowledged: true,
+  insertedIds: {
+    '0': ObjectId('69e4293fcb01b3348d70823d'),
+    '1': ObjectId('69e4293fcb01b3348d70823e'),
+    '2': ObjectId('69e4293fcb01b3348d70823f')
+  }
+}
+colegioDB> db.docentes.find()
+[
+  {
+    _id: ObjectId('69e4293fcb01b3348d70823d'),
+    nombre: 'María López',
+    especialidad: 'Compiladores',
+    telefono: '87232465'
+  },
+  {
+    _id: ObjectId('69e4293fcb01b3348d70823e'),
+    nombre: 'Pedro Sánchez',
+    especialidad: 'Base de datos',
+    telefono: '56723218'
+  },
+  {
+    _id: ObjectId('69e4293fcb01b3348d70823f'),
+    nombre: 'Laura Méndez',
+    especialidad: 'Analisis',
+    telefono: '43456321'
+  }
+]
+colegioDB> db.docentes.find()
+[
+  {
+    _id: ObjectId('69e4293fcb01b3348d70823d'),
+    nombre: 'María López',
+    especialidad: 'Compiladores',
+    telefono: '87232465'
+  },
+  {
+    _id: ObjectId('69e4293fcb01b3348d70823e'),
+    nombre: 'Pedro Sánchez',
+    especialidad: 'Base de datos',
+    telefono: '56723218'
+  },
+  {
+    _id: ObjectId('69e4293fcb01b3348d70823f'),
+    nombre: 'Laura Méndez',
+    especialidad: 'Analisis',
+    telefono: '43456321'
+  }
+]
+colegioDB> db.cursos.insertMany([
+| { nombre: "Ingles", grado: "10mo", docente_id: ObjectId("69e4293fcb01b3348d70823d") },
+| { nombre: "Compiladores", grado: "9no", docente_id: ObjectId("69e4293fcb01b3348d70823e") },
+| { nombre: "Base de datos", grado: "8vo", docente_id: ObjectId("69e4293fcb01b3348d70823f") },
+| { nombre: "Anlisis", grado: "10mo", docente_id: ObjectId("69e4293fcb01b3348d70823d") }
+| ])
+{
+  acknowledged: true,
+  insertedIds: {
+    '0': ObjectId('69e42a6ccb01b3348d708240'),
+    '1': ObjectId('69e42a6ccb01b3348d708241'),
+    '2': ObjectId('69e42a6ccb01b3348d708242'),
+    '3': ObjectId('69e42a6ccb01b3348d708243')
+  }
+}
+colegioDB> db.cursos.find()
+[
+  {
+    _id: ObjectId('69e42a6ccb01b3348d708240'),
+    nombre: 'Ingles',
+    grado: '10mo',
+    docente_id: ObjectId('69e4293fcb01b3348d70823d')
+  },
+  {
+    _id: ObjectId('69e42a6ccb01b3348d708241'),
+    nombre: 'Compiladores',
+    grado: '9no',
+    docente_id: ObjectId('69e4293fcb01b3348d70823e')
+  },
+  {
+    _id: ObjectId('69e42a6ccb01b3348d708242'),
+    nombre: 'Base de datos',
+    grado: '8vo',
+    docente_id: ObjectId('69e4293fcb01b3348d70823f')
+  },
+  {
+    _id: ObjectId('69e42a6ccb01b3348d708243'),
+    nombre: 'Anlisis',
+    grado: '10mo',
+    docente_id: ObjectId('69e4293fcb01b3348d70823d')
+  }
+]
+colegioDB> db.estudiantes.find()
+| db.cursos.find()
+[
+  {
+    _id: ObjectId('69e42a6ccb01b3348d708240'),
+    nombre: 'Ingles',
+    grado: '10mo',
+    docente_id: ObjectId('69e4293fcb01b3348d70823d')
+  },
+  {
+    _id: ObjectId('69e42a6ccb01b3348d708241'),
+    nombre: 'Compiladores',
+    grado: '9no',
+    docente_id: ObjectId('69e4293fcb01b3348d70823e')
+  },
+  {
+    _id: ObjectId('69e42a6ccb01b3348d708242'),
+    nombre: 'Base de datos',
+    grado: '8vo',
+    docente_id: ObjectId('69e4293fcb01b3348d70823f')
+  },
+  {
+    _id: ObjectId('69e42a6ccb01b3348d708243'),
+    nombre: 'Anlisis',
+    grado: '10mo',
+    docente_id: ObjectId('69e4293fcb01b3348d70823d')
+  }
+]
+colegioDB> db.inscripciones.insertMany([
+| { estudiante_id: ObjectId("69e42a6ccb01b3348d708240"), curso_id: ObjectId("69e4293fcb01b3348d70823d"), fecha: "2026-01-10" },
+| { estudiante_id: ObjectId("69e42a6ccb01b3348d708241"), curso_id: ObjectId("69e4293fcb01b3348d70823e"), fecha: "2026-01-10" },
+| { estudiante_id: ObjectId("69e42a6ccb01b3348d708242"), curso_id: ObjectId("69e4293fcb01b3348d70823f"), fecha: "2026-01-10" },
+| { estudiante_id: ObjectId("69e42a6ccb01b3348d708243"), curso_id: ObjectId("69e4293fcb01b3348d70823d"), fecha: "2026-01-10" },
+| { estudiante_id: ObjectId("69e42a6ccb01b3348d708240"), curso_id: ObjectId("69e4293fcb01b3348d70823d"), fecha: "2026-01-10" },
+| { estudiante_id: ObjectId("69e42a6ccb01b3348d708241"), curso_id: ObjectId("69e4293fcb01b3348d70823e"), fecha: "2026-01-10" }
+| ])
+{
+  acknowledged: true,
+  insertedIds: {
+    '0': ObjectId('69e433cccb01b3348d708244'),
+    '1': ObjectId('69e433cccb01b3348d708245'),
+    '2': ObjectId('69e433cccb01b3348d708246'),
+    '3': ObjectId('69e433cccb01b3348d708247'),
+    '4': ObjectId('69e433cccb01b3348d708248'),
+    '5': ObjectId('69e433cccb01b3348d708249')
+  }
+}
+colegioDB> db.inscripciones.find()
+[
+  {
+    _id: ObjectId('69e433cccb01b3348d708244'),
+    estudiante_id: ObjectId('69e42a6ccb01b3348d708240'),
+    curso_id: ObjectId('69e4293fcb01b3348d70823d'),
+    fecha: '2026-01-10'
+  },
+  {
+    _id: ObjectId('69e433cccb01b3348d708245'),
+    estudiante_id: ObjectId('69e42a6ccb01b3348d708241'),
+    curso_id: ObjectId('69e4293fcb01b3348d70823e'),
+    fecha: '2026-01-10'
+  },
+  {
+    _id: ObjectId('69e433cccb01b3348d708246'),
+    estudiante_id: ObjectId('69e42a6ccb01b3348d708242'),
+    curso_id: ObjectId('69e4293fcb01b3348d70823f'),
+    fecha: '2026-01-10'
+  },
+  {
+    _id: ObjectId('69e433cccb01b3348d708247'),
+    estudiante_id: ObjectId('69e42a6ccb01b3348d708243'),
+    curso_id: ObjectId('69e4293fcb01b3348d70823d'),
+    fecha: '2026-01-10'
+  },
+  {
+    _id: ObjectId('69e433cccb01b3348d708248'),
+    estudiante_id: ObjectId('69e42a6ccb01b3348d708240'),
+    curso_id: ObjectId('69e4293fcb01b3348d70823d'),
+    fecha: '2026-01-10'
+  },
+  {
+    _id: ObjectId('69e433cccb01b3348d708249'),
+    estudiante_id: ObjectId('69e42a6ccb01b3348d708241'),
+    curso_id: ObjectId('69e4293fcb01b3348d70823e'),
+    fecha: '2026-01-10'
+  }
+]
+colegioDB> db.calificaciones.insertMany([
+| { estudiante_id: ObjectId("69e42a6ccb01b3348d708240"), curso_id: ObjectId("69e4293fcb01b3348d70823d"), nota: 80 },
+| { estudiante_id: ObjectId("69e42a6ccb01b3348d708241"), curso_id: ObjectId("69e4293fcb01b3348d70823e"), nota: 75 },
+| { estudiante_id: ObjectId("69e42a6ccb01b3348d708242"), curso_id: ObjectId("69e4293fcb01b3348d70823f"), nota: 60 },
+| { estudiante_id: ObjectId("69e42a6ccb01b3348d708243"), curso_id: ObjectId("69e4293fcb01b3348d70823d"), nota: 90 },
+| { estudiante_id: ObjectId("69e42a6ccb01b3348d708240"), curso_id: ObjectId("69e4293fcb01b3348d70823d"), nota: 85 },
+| { estudiante_id: ObjectId("69e42a6ccb01b3348d708241"), curso_id: ObjectId("69e4293fcb01b3348d70823e"), nota: 70 }
+| ])
+{
+  acknowledged: true,
+  insertedIds: {
+    '0': ObjectId('69e434b0cb01b3348d70824a'),
+    '1': ObjectId('69e434b0cb01b3348d70824b'),
+    '2': ObjectId('69e434b0cb01b3348d70824c'),
+    '3': ObjectId('69e434b0cb01b3348d70824d'),
+    '4': ObjectId('69e434b0cb01b3348d70824e'),
+    '5': ObjectId('69e434b0cb01b3348d70824f')
+  }
+}
+colegioDB> db.calificaciones.find()
+[
+  {
+    _id: ObjectId('69e434b0cb01b3348d70824a'),
+    estudiante_id: ObjectId('69e42a6ccb01b3348d708240'),
+    curso_id: ObjectId('69e4293fcb01b3348d70823d'),
+    nota: 80
+  },
+  {
+    _id: ObjectId('69e434b0cb01b3348d70824b'),
+    estudiante_id: ObjectId('69e42a6ccb01b3348d708241'),
+    curso_id: ObjectId('69e4293fcb01b3348d70823e'),
+    nota: 75
+  },
+  {
+    _id: ObjectId('69e434b0cb01b3348d70824c'),
+    estudiante_id: ObjectId('69e42a6ccb01b3348d708242'),
+    curso_id: ObjectId('69e4293fcb01b3348d70823f'),
+    nota: 60
+  },
+  {
+    _id: ObjectId('69e434b0cb01b3348d70824d'),
+    estudiante_id: ObjectId('69e42a6ccb01b3348d708243'),
+    curso_id: ObjectId('69e4293fcb01b3348d70823d'),
+    nota: 90
+  },
+  {
+    _id: ObjectId('69e434b0cb01b3348d70824e'),
+    estudiante_id: ObjectId('69e42a6ccb01b3348d708240'),
+    curso_id: ObjectId('69e4293fcb01b3348d70823d'),
+    nota: 85
+  },
+  {
+    _id: ObjectId('69e434b0cb01b3348d70824f'),
+    estudiante_id: ObjectId('69e42a6ccb01b3348d708241'),
+    curso_id: ObjectId('69e4293fcb01b3348d70823e'),
+    nota: 70
+  }
+]
+colegioDB> db.horarios.insertMany([
+| { curso_id: ObjectId("69e4293fcb01b3348d70823d"), dia: "Lunes", hora: "08:00-09:00" },
+| { curso_id: ObjectId("69e4293fcb01b3348d70823e"), dia: "Martes", hora: "09:00-10:00" },
+| { curso_id: ObjectId("69e4293fcb01b3348d70823f"), dia: "Miércoles", hora: "10:00-11:00" },
+| { curso_id: ObjectId("69e4293fcb01b3348d70823d"), dia: "Jueves", hora: "11:00-12:00" }
+| ])
+{
+  acknowledged: true,
+  insertedIds: {
+    '0': ObjectId('69e4350acb01b3348d708250'),
+    '1': ObjectId('69e4350acb01b3348d708251'),
+    '2': ObjectId('69e4350acb01b3348d708252'),
+    '3': ObjectId('69e4350acb01b3348d708253')
+  }
+}
+colegioDB> db.horarios.find()
+[
+  {
+    _id: ObjectId('69e4350acb01b3348d708250'),
+    curso_id: ObjectId('69e4293fcb01b3348d70823d'),
+    dia: 'Lunes',
+    hora: '08:00-09:00'
+  },
+  {
+    _id: ObjectId('69e4350acb01b3348d708251'),
+    curso_id: ObjectId('69e4293fcb01b3348d70823e'),
+    dia: 'Martes',
+    hora: '09:00-10:00'
+  },
+  {
+    _id: ObjectId('69e4350acb01b3348d708252'),
+    curso_id: ObjectId('69e4293fcb01b3348d70823f'),
+    dia: 'Miércoles',
+    hora: '10:00-11:00'
+  },
+  {
+    _id: ObjectId('69e4350acb01b3348d708253'),
+    curso_id: ObjectId('69e4293fcb01b3348d70823d'),
+    dia: 'Jueves',
+    hora: '11:00-12:00'
+  }
+]
+colegioDB> db.estudiantes.find()
+[
+  {
+    _id: ObjectId('69e4283bcb01b3348d708238'),
+    nombre: 'Juan Pérez',
+    edad: 15,
+    grado: '10mo',
+    direccion: 'Guatemala',
+    telefono: '1111'
+  },
+  {
+    _id: ObjectId('69e4283bcb01b3348d708239'),
+    nombre: 'Ana López',
+    edad: 16,
+    grado: '10mo',
+    direccion: 'Guatemala',
+    telefono: '2222'
+  },
+  {
+    _id: ObjectId('69e4283bcb01b3348d70823a'),
+    nombre: 'Carlos Ruiz',
+    edad: 14,
+    grado: '9no',
+    direccion: 'Mixco',
+    telefono: '3333'
+  },
+  {
+    _id: ObjectId('69e4283bcb01b3348d70823b'),
+    nombre: 'Luis Gómez',
+    edad: 15,
+    grado: '10mo',
+    direccion: 'Villa Nueva',
+    telefono: '4444'
+  },
+  {
+    _id: ObjectId('69e4283bcb01b3348d70823c'),
+    nombre: 'María Díaz',
+    edad: 13,
+    grado: '8vo',
+    direccion: 'Amatitlán',
+    telefono: '5555'
+  }
+]
+colegioDB> db.estudiantes.find({ grado: "10mo" })
+[
+  {
+    _id: ObjectId('69e4283bcb01b3348d708238'),
+    nombre: 'Juan Pérez',
+    edad: 15,
+    grado: '10mo',
+    direccion: 'Guatemala',
+    telefono: '1111'
+  },
+  {
+    _id: ObjectId('69e4283bcb01b3348d708239'),
+    nombre: 'Ana López',
+    edad: 16,
+    grado: '10mo',
+    direccion: 'Guatemala',
+    telefono: '2222'
+  },
+  {
+    _id: ObjectId('69e4283bcb01b3348d70823b'),
+    nombre: 'Luis Gómez',
+    edad: 15,
+    grado: '10mo',
+    direccion: 'Villa Nueva',
+    telefono: '4444'
+  }
+]
+colegioDB> db.cursos.aggregate([
+| {
+|   $lookup: {
+|     from: "docentes",
+|     localField: "docente_id",
+|     foreignField: "_id",
+|     as: "docente"
+|   }
+| }
+| ])
+[
+  {
+    _id: ObjectId('69e42a6ccb01b3348d708240'),
+    nombre: 'Ingles',
+    grado: '10mo',
+    docente_id: ObjectId('69e4293fcb01b3348d70823d'),
+    docente: [
+      {
+        _id: ObjectId('69e4293fcb01b3348d70823d'),
+        nombre: 'María López',
+        especialidad: 'Compiladores',
+        telefono: '87232465'
+      }
+    ]
+  },
+  {
+    _id: ObjectId('69e42a6ccb01b3348d708241'),
+    nombre: 'Compiladores',
+    grado: '9no',
+    docente_id: ObjectId('69e4293fcb01b3348d70823e'),
+    docente: [
+      {
+        _id: ObjectId('69e4293fcb01b3348d70823e'),
+        nombre: 'Pedro Sánchez',
+        especialidad: 'Base de datos',
+        telefono: '56723218'
+      }
+    ]
+  },
+  {
+    _id: ObjectId('69e42a6ccb01b3348d708242'),
+    nombre: 'Base de datos',
+    grado: '8vo',
+    docente_id: ObjectId('69e4293fcb01b3348d70823f'),
+    docente: [
+      {
+        _id: ObjectId('69e4293fcb01b3348d70823f'),
+        nombre: 'Laura Méndez',
+        especialidad: 'Analisis',
+        telefono: '43456321'
+      }
+    ]
+  },
+  {
+    _id: ObjectId('69e42a6ccb01b3348d708243'),
+    nombre: 'Anlisis',
+    grado: '10mo',
+    docente_id: ObjectId('69e4293fcb01b3348d70823d'),
+    docente: [
+      {
+        _id: ObjectId('69e4293fcb01b3348d70823d'),
+        nombre: 'María López',
+        especialidad: 'Compiladores',
+        telefono: '87232465'
+      }
+    ]
+  }
+]
+colegioDB> db.calificaciones.find({ nota: { $gt: 70 } })
+[
+  {
+    _id: ObjectId('69e434b0cb01b3348d70824a'),
+    estudiante_id: ObjectId('69e42a6ccb01b3348d708240'),
+    curso_id: ObjectId('69e4293fcb01b3348d70823d'),
+    nota: 80
+  },
+  {
+    _id: ObjectId('69e434b0cb01b3348d70824b'),
+    estudiante_id: ObjectId('69e42a6ccb01b3348d708241'),
+    curso_id: ObjectId('69e4293fcb01b3348d70823e'),
+    nota: 75
+  },
+  {
+    _id: ObjectId('69e434b0cb01b3348d70824d'),
+    estudiante_id: ObjectId('69e42a6ccb01b3348d708243'),
+    curso_id: ObjectId('69e4293fcb01b3348d70823d'),
+    nota: 90
+  },
+  {
+    _id: ObjectId('69e434b0cb01b3348d70824e'),
+    estudiante_id: ObjectId('69e42a6ccb01b3348d708240'),
+    curso_id: ObjectId('69e4293fcb01b3348d70823d'),
+    nota: 85
+  }
+]
+colegioDB> db.horarios.find({ curso_id: ObjectId("69e4293fcb01b3348d70823d") })
+[
+  {
+    _id: ObjectId('69e4350acb01b3348d708250'),
+    curso_id: ObjectId('69e4293fcb01b3348d70823d'),
+    dia: 'Lunes',
+    hora: '08:00-09:00'
+  },
+  {
+    _id: ObjectId('69e4350acb01b3348d708253'),
+    curso_id: ObjectId('69e4293fcb01b3348d70823d'),
+    dia: 'Jueves',
+    hora: '11:00-12:00'
+  }
+]
+colegioDB> db.estudiantes.updateOne(
+| { nombre: "Juan Pérez" },
+| { $set: { telefono: "9999" } }
+| )
+{
+  acknowledged: true,
+  insertedId: null,
+  matchedCount: 1,
+  modifiedCount: 1,
+  upsertedCount: 0
+}
+colegioDB> db.estudiantes.find({ nombre: "Juan Pérez" })
+[
+  {
+    _id: ObjectId('69e4283bcb01b3348d708238'),
+    nombre: 'Juan Pérez',
+    edad: 15,
+    grado: '10mo',
+    direccion: 'Guatemala',
+    telefono: '9999'
+  }
+]
+colegioDB> db.calificaciones.updateOne(
+| { estudiante_id: ObjectId("69e42a6ccb01b3348d708240") },
+| { $set: { nota: 95 } }
+| )
+{
+  acknowledged: true,
+  insertedId: null,
+  matchedCount: 1,
+  modifiedCount: 1,
+  upsertedCount: 0
+}
+colegioDB> db.calificaciones.find({ estudiante_id: ObjectId("69e42a6ccb01b3348d708240") })
+[
+  {
+    _id: ObjectId('69e434b0cb01b3348d70824a'),
+    estudiante_id: ObjectId('69e42a6ccb01b3348d708240'),
+    curso_id: ObjectId('69e4293fcb01b3348d70823d'),
+    nota: 95
+  },
+  {
+    _id: ObjectId('69e434b0cb01b3348d70824e'),
+    estudiante_id: ObjectId('69e42a6ccb01b3348d708240'),
+    curso_id: ObjectId('69e4293fcb01b3348d70823d'),
+    nota: 85
+  }
+]
+colegioDB> db.estudiantes.deleteOne({ nombre: "Luis Gómez" })
+{ acknowledged: true, deletedCount: 1 }
+colegioDB> db.inscripciones.deleteOne({
+| estudiante_id: ObjectId("69e42a6ccb01b3348d708241")
+| })
+{ acknowledged: true, deletedCount: 1 }
+colegioDB> db.inscripciones.aggregate([
+| {
+|   $lookup: {
+|     from: "estudiantes",
+|     localField: "estudiante_id",
+|     foreignField: "_id",
+|     as: "estudiante"
+|   }
+| }
+| ])
+[
+  {
+    _id: ObjectId('69e433cccb01b3348d708244'),
+    estudiante_id: ObjectId('69e42a6ccb01b3348d708240'),
+    curso_id: ObjectId('69e4293fcb01b3348d70823d'),
+    fecha: '2026-01-10',
+    estudiante: []
+  },
+  {
+    _id: ObjectId('69e433cccb01b3348d708246'),
+    estudiante_id: ObjectId('69e42a6ccb01b3348d708242'),
+    curso_id: ObjectId('69e4293fcb01b3348d70823f'),
+    fecha: '2026-01-10',
+    estudiante: []
+  },
+  {
+    _id: ObjectId('69e433cccb01b3348d708247'),
+    estudiante_id: ObjectId('69e42a6ccb01b3348d708243'),
+    curso_id: ObjectId('69e4293fcb01b3348d70823d'),
+    fecha: '2026-01-10',
+    estudiante: []
+  },
+  {
+    _id: ObjectId('69e433cccb01b3348d708248'),
+    estudiante_id: ObjectId('69e42a6ccb01b3348d708240'),
+    curso_id: ObjectId('69e4293fcb01b3348d70823d'),
+    fecha: '2026-01-10',
+    estudiante: []
+  },
+  {
+    _id: ObjectId('69e433cccb01b3348d708249'),
+    estudiante_id: ObjectId('69e42a6ccb01b3348d708241'),
+    curso_id: ObjectId('69e4293fcb01b3348d70823e'),
+    fecha: '2026-01-10',
+    estudiante: []
+  }
+]
+colegioDB> db.calificaciones.aggregate([
+| {
+|   $group: {
+|     _id: "$curso_id",
+|     promedio: { $avg: "$nota" }
+|   }
+| }
+| ])
+[
+  { _id: ObjectId('69e4293fcb01b3348d70823e'), promedio: 72.5 },
+  { _id: ObjectId('69e4293fcb01b3348d70823f'), promedio: 60 },
+  { _id: ObjectId('69e4293fcb01b3348d70823d'), promedio: 90 }
+]
+colegioDB> 
